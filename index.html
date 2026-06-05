@@ -54,6 +54,7 @@
       transition: all 0.3s ease;
     }
 
+    /* ---------- ЭКРАН 1 ---------- */
     .gate-screen {
       text-align: center;
       display: flex;
@@ -107,7 +108,6 @@
     .btn-no-first {
       border-color: #b87070;
     }
-
     .btn-no-first:hover {
       background: #4a1515;
       border-color: #ff4d4d;
@@ -125,6 +125,7 @@
       background: rgba(30, 10, 10, 0.8);
     }
 
+    /* ---------- ЭКРАН 2 ---------- */
     .second-chance-screen {
       display: none;
       text-align: center;
@@ -133,15 +134,12 @@
       justify-content: center;
       min-height: 400px;
     }
-
     .second-chance-screen.active {
       display: flex;
     }
-
     .gate-screen.hidden {
       display: none;
     }
-
     .second-question {
       font-size: 2.2rem;
       font-weight: 600;
@@ -151,22 +149,20 @@
       color: #f7e3c0;
       font-style: italic;
     }
-
     .btn-stay {
       background: rgba(70, 20, 20, 0.8);
       border-color: #c44;
     }
-
     .btn-leave {
       background: rgba(20, 20, 20, 0.7);
       border-color: #6b5b5b;
       color: #c0b0b0;
     }
 
+    /* ---------- ОСНОВНОЙ КОНТЕНТ ---------- */
     .main-content {
       display: none;
     }
-
     .main-content.active {
       display: block;
     }
@@ -180,7 +176,6 @@
       margin-bottom: 25px;
       justify-content: center;
     }
-
     .tab-btn {
       background: rgba(40, 15, 15, 0.7);
       border: 1px solid #7a4a4a;
@@ -195,7 +190,6 @@
       backdrop-filter: blur(5px);
       font-family: inherit;
     }
-
     .tab-btn.active {
       background: #6a2c2c;
       border-color: #d98c8c;
@@ -208,7 +202,6 @@
       display: none;
       animation: fadeIn 0.5s ease;
     }
-
     .tab-content.active {
       display: block;
     }
@@ -239,15 +232,42 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.7);
       transition: transform 0.2s;
     }
-
     .fact-card:hover, .question-card:hover {
       transform: translateY(-3px);
       border-color: #b34b4b;
     }
-
     .icon-drop {
       color: #c44;
       margin-right: 8px;
+    }
+
+    /* Кнопка-сюрприз */
+    .surprise-btn-wrapper {
+      text-align: center;
+      margin: 35px 0 15px;
+    }
+    .btn-surprise {
+      background: rgba(100, 20, 20, 0.5);
+      border: 2px dashed #b85c5c;
+      color: #f0c8c8;
+      font-size: 1.4rem;
+      padding: 14px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-style: italic;
+      letter-spacing: 2px;
+      backdrop-filter: blur(8px);
+      transition: 0.3s;
+      font-family: inherit;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      text-transform: none;
+    }
+    .btn-surprise:hover {
+      background: #6d1a1a;
+      border-color: #ff9f9f;
+      color: #ffffff;
+      box-shadow: 0 0 40px #c44;
+      transform: scale(1.03);
     }
 
     .footer-note {
@@ -260,6 +280,71 @@
       font-size: 1rem;
     }
 
+    /* ---------- СТРАНИЦА-СЮРПРИЗ (ВИДЕО) ---------- */
+    .surprise-page {
+      display: none;
+      text-align: center;
+    }
+    .surprise-page.active {
+      display: block;
+    }
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      margin: 20px 0 25px;
+      border: 2px solid #5e2e2e;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(200, 0, 0, 0.4);
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .platform-list {
+      background: rgba(20, 5, 5, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid #6e3e3e;
+      border-radius: 24px;
+      padding: 25px;
+      margin: 20px 0;
+      font-size: 1.5rem;
+      line-height: 2.2;
+      letter-spacing: 2px;
+      color: #f3d2b0;
+    }
+    .platform-list span {
+      color: #ff7b7b;
+      font-weight: bold;
+    }
+    .btn-back {
+      background: rgba(40, 10, 10, 0.7);
+      border: 1px solid #a56b6b;
+      color: #ecc;
+      font-size: 1.3rem;
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+    .btn-back:hover {
+      background: #521f1f;
+      color: white;
+    }
+    .hurray-text {
+      font-size: 1.8rem;
+      margin: 20px 0 10px;
+      color: #f5c5a3;
+      text-shadow: 0 0 15px red;
+    }
+
     @media (max-width: 500px) {
       .gate-question, .second-question {
         font-size: 1.8rem;
@@ -268,12 +353,16 @@
         font-size: 1.5rem;
         padding: 12px 30px;
       }
+      .btn-surprise {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+      }
     }
   </style>
 </head>
 <body>
 <div class="app-container" id="appContainer">
-  <!-- ЭКРАН 1 -->
+  <!-- ========== ЭКРАН 1: ВХОД ========== -->
   <div class="gate-screen" id="gateScreen">
     <div class="gate-question">
       🩸 Ты так долго ждала...<br> и вот оно настало.<br> Ты готова это увидеть?
@@ -284,7 +373,7 @@
     </div>
   </div>
 
-  <!-- ЭКРАН 2 -->
+  <!-- ========== ЭКРАН 2: ВТОРОЙ ШАНС ========== -->
   <div class="second-chance-screen" id="secondChanceScreen">
     <div class="second-question">
       🕯️ Уже уходишь...<br> так и не увидев это?<br> Тьма останется тайной.
@@ -295,7 +384,7 @@
     </div>
   </div>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <!-- ========== ОСНОВНОЙ КОНТЕНТ (ТАБЫ) ========== -->
   <div class="main-content" id="mainContent">
     <div class="tabs">
       <button class="tab-btn active" data-tab="facts">🦇 Факты</button>
@@ -303,18 +392,17 @@
       <button class="tab-btn" data-tab="diary">📜 Дневник</button>
     </div>
 
-    <!-- Вкладка Факты (углублённые) -->
+    <!-- Факты -->
     <div class="tab-content active" id="facts">
       <h2>🩸 Тайны за кадром</h2>
       <div class="fact-card"><span class="icon-drop">🎬</span> <strong>Почти другой Стефан:</strong> Пол Уэсли изначально пробовался на роль Деймона, но продюсеры увидели в нём идеального «героя-мученика». А Йен Сомерхолдер приходил на пробы Стефана, но его харизма заставила создателей отдать ему роль старшего брата.</div>
       <div class="fact-card"><span class="icon-drop">📖</span> <strong>Книжная Елена:</strong> В оригинальных книгах Л. Дж. Смит Елена — блондинка с голубыми глазами, эгоцентричная «королева школы», которая лишь к третьей книге становится мягче. Сериал полностью переписал её характер, сделав героиней-жертвой с первых серий.</div>
-      <div class="fact-card"><span class="icon-drop">🧛</span> <strong>Древняя кровь:</strong> Согласно лору, вампиризм появился задолго до Майклсонов. Эстер использовала заклинание из гримуара древней ведьмы Кетсии, которая создала первый в истории эликсир бессмертия за 2000 лет до событий сериала. Майклсоны — лишь усовершенствованная версия.</div>
-      <div class="fact-card"><span class="icon-drop">🔮</span> <strong>Двойники и пророчество:</strong> Стефан и Елена — не просто двойники. В книгах объясняется, что они являются потомками ангелов-хранителей, изгнанных на Землю. Сериал заменил это линией Путешественников, но оставил намёки в символах на кольце Стефана.</div>
-      <div class="fact-card"><span class="icon-drop">💔</span> <strong>Сцена, которую вырезали:</strong> В финале 5 сезона, когда Деймон и Бонни оказались в мире-тюрьме, изначально планировалось показать их совместную жизнь длиной в несколько десятилетий (около 60 лет) до возвращения. Эпизод сократили, оставив лишь намёк фразой «мы были там очень долго».</div>
-      <div class="fact-card"><span class="icon-drop">🕸️</span> <strong>Кай Паркер и харизма:</strong> Персонаж Кая должен был умереть ещё в 6 сезоне, но игра Криса Вуда так впечатлила создателей, что они продлили его арку и даже вернули в 8 сезоне. Изначально его безумие объяснялось одержимостью демоном, но сценарий переписали в пользу психопатии.</div>
+      <div class="fact-card"><span class="icon-drop">🧛</span> <strong>Древняя кровь:</strong> Согласно лору, вампиризм появился задолго до Майклсонов. Эстер использовала заклинание из гримуара древней ведьмы Кетсии, которая создала первый в истории эликсир бессмертия за 2000 лет до событий сериала.</div>
+      <div class="fact-card"><span class="icon-drop">💔</span> <strong>Сцена, которую вырезали:</strong> В финале 5 сезона, когда Деймон и Бонни оказались в мире-тюрьме, изначально планировалось показать их совместную жизнь длиной в несколько десятилетий (около 60 лет) до возвращения.</div>
+      <div class="fact-card"><span class="icon-drop">🕸️</span> <strong>Кай Паркер и харизма:</strong> Персонаж Кая должен был умереть ещё в 6 сезоне, но игра Криса Вуда так впечатлила создателей, что они продлили его арку и даже вернули в 8 сезоне.</div>
     </div>
 
-    <!-- Вкладка Вопросы -->
+    <!-- Вопросы -->
     <div class="tab-content" id="questions">
       <h2>🕷️ Вопросы для знатоков</h2>
       <div class="question-card"><span class="icon-drop">💭</span> Если бы тебе предложили вечную жизнь вампира, но с условием, что ты никогда не увидишь солнечный свет — согласилась бы?</div>
@@ -324,39 +412,81 @@
       <div class="question-card"><span class="icon-drop">💭</span> Какой момент сериала, по-твоему, был самым недооценённым и заслуживает большего внимания фанатов?</div>
     </div>
 
-    <!-- Вкладка Дневник -->
+    <!-- Дневник -->
     <div class="tab-content" id="diary">
       <h2>📖 Страница дневника</h2>
       <div class="fact-card" style="font-style: italic; background: #180909;">
         <p><span class="icon-drop">🕰️</span> <strong>Дорогой дневник,</strong></p>
-        <p>Сегодня туман над Мистик-Фоллс снова скрывает тайны. Я слышала шаги за спиной, но обернувшись — лишь ворон. Деймон говорит, что я слишком любопытна. Возможно, это правда. Но как оставаться в стороне, когда сам воздух пропитан древней кровью? Я начинаю понимать, что некоторые двери лучше не открывать... но я уже держу ключ.</p>
+        <p>Сегодня туман над Мистик-Фоллс снова скрывает тайны. Я слышала шаги за спиной, но обернувшись — лишь ворон. Деймон говорит, что я слишком любопытна. Возможно, это правда. Но как оставаться в стороне, когда сам воздух пропитан древней кровью?</p>
         <p style="text-align: right; margin-top: 15px;">— Е. Г.</p>
       </div>
       <div class="fact-card" style="background: #1c0c0c;">
         <p><span class="icon-drop">🗝️</span> <strong>Секретная заметка:</strong> Говорят, в подвале старой церкви до сих пор хранится гримуар Эмили Беннетт. Если ты найдёшь его — будь осторожна с заклинаниями.</p>
       </div>
       <div class="question-card">
-        <span class="icon-drop">🩸</span> <i>"Вечность — это долго. Особенно под конец."</i> — эта фраза напоминает, что даже вампиры устают от бессмертия.
+        <span class="icon-drop">🩸</span> <i>"Вечность — это долго. Особенно под конец."</i>
       </div>
+    </div>
+
+    <!-- КНОПКА-СЮРПРИЗ -->
+    <div class="surprise-btn-wrapper">
+      <button class="btn btn-surprise" id="surpriseButton">✨ Это конечно не в тему нооооооо...</button>
     </div>
 
     <div class="footer-note">
       ✦ Мистик-Фоллс хранит ещё больше тайн ✦
     </div>
   </div>
+
+  <!-- ========== СТРАНИЦА-СЮРПРИЗ (ВИДЕО + ПЛАТФОРМЫ) ========== -->
+  <div class="surprise-page" id="surprisePage">
+    <h2 style="border: none; text-align: center;">🎬 Тот самый момент...</h2>
+    
+    <!-- ВИДЕО (твоя ссылка) -->
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/T07uiTCbG5E" 
+              title="Дневники вампира" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="platform-list">
+      <p>📺 Уже на всех онлайн площадках 💗</p>
+      <p><span>📍 Старт</span></p>
+      <p><span>📍 Премьер</span></p>
+      <p><span>📍 Кион</span></p>
+      <p><span>📍 Окко</span></p>
+      <p><span>📍 ИВИ</span></p>
+      <p><span>📍 Кинопоиск</span></p>
+      <p><span>📍 Wink</span></p>
+    </div>
+
+    <div class="hurray-text">
+      Ураааа! Пошли пересматривать? 🩸
+    </div>
+
+    <button class="btn-back" id="backButton">◀ Вернуться к тайнам</button>
+  </div>
 </div>
 
 <script>
   (function() {
+    // Экраны
     const gateScreen = document.getElementById('gateScreen');
     const secondChanceScreen = document.getElementById('secondChanceScreen');
     const mainContent = document.getElementById('mainContent');
+    const surprisePage = document.getElementById('surprisePage');
 
+    // Кнопки
     const yesRunningButton = document.getElementById('yesRunningButton');
     const noFirstButton = document.getElementById('noFirstButton');
     const stayButton = document.getElementById('stayButton');
     const leaveButton = document.getElementById('leaveButton');
+    const surpriseButton = document.getElementById('surpriseButton');
+    const backButton = document.getElementById('backButton');
 
+    // Вкладки
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
@@ -406,7 +536,7 @@
       }
     });
 
-    // --- НАЖАТИЕ НА "НЕТ" -> ВТОРОЙ ЭКРАН ---
+    // --- ПЕРЕХОД НА ВТОРОЙ ЭКРАН (НЕТ) ---
     noFirstButton.addEventListener('click', function() {
       gateScreen.classList.add('hidden');
       secondChanceScreen.classList.add('active');
@@ -418,7 +548,7 @@
       }
     });
 
-    // --- ОСТАТЬСЯ ---
+    // --- ОСТАТЬСЯ И УВИДЕТЬ ---
     stayButton.addEventListener('click', function() {
       secondChanceScreen.classList.remove('active');
       mainContent.classList.add('active');
@@ -454,10 +584,24 @@
       });
     });
 
+    // --- КНОПКА-СЮРПРИЗ (открывает страницу с видео) ---
+    surpriseButton.addEventListener('click', function() {
+      mainContent.classList.remove('active');
+      surprisePage.classList.add('active');
+    });
+
+    // --- КНОПКА НАЗАД (из сюрприза в основной контент) ---
+    backButton.addEventListener('click', function() {
+      surprisePage.classList.remove('active');
+      mainContent.classList.add('active');
+    });
+
+    // Начальная установка
     window.addEventListener('load', function() {
       if (!gateScreen.classList.contains('hidden')) {
         secondChanceScreen.classList.remove('active');
         mainContent.classList.remove('active');
+        surprisePage.classList.remove('active');
       }
     });
   })();
